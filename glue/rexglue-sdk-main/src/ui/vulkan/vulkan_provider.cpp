@@ -51,8 +51,10 @@ REXCVAR_DEFINE_BOOL(vulkan_prefer_fill_mode_non_solid, true, "UI/Vulkan",
 #include <string>
 // The PS4 driver puts all GPU memory in one direct-memory arena, from a ladder
 // that tops out at 1 GiB; ORBIS_ARENA_MIB asks for a size instead.
-REXCVAR_DEFINE_UINT32(ps4_gpu_arena_mib, 0, "UI/Vulkan",
-                      "PS4: GPU memory arena size in MiB (0 leaves the driver's ladder, max 1024)")
+// The console config measured with 1536 MiB; 0 leaves the driver's 1024 MiB
+// ladder, which ran out during play.
+REXCVAR_DEFINE_UINT32(ps4_gpu_arena_mib, 1536, "UI/Vulkan",
+                      "PS4: GPU memory arena size in MiB (0 leaves the driver's 1024 MiB ladder)")
     .lifecycle(rex::cvar::Lifecycle::kInitOnly);
 #endif
 

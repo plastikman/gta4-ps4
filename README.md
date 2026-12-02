@@ -130,8 +130,12 @@ with GoldHEN's package installer.
 ## Configuration
 
 Settings are read at start-up from `/data/LibertyRecomp/native.toml`.
-`ps4/configs/native.toml` is the config used with build CX. The settings that
-matter most on the PS4:
+`ps4/configs/native.toml` is the config used with build CX. The PKG does not
+install it: without it the port now falls back to PS4-safe built-in defaults
+(CPU texture detiling, 30 FPS, 0.5 draw distance and densities, smaller shadow
+and reflection budgets). Copy the tested file over FTP for the measured
+performance; a missing file is reported at warning level in the log. The
+settings that matter most on the PS4:
 
 | Setting | Value used | Effect |
 |---|---|---|

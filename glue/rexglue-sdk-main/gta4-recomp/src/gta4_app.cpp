@@ -127,7 +127,9 @@ REXCVAR_DEFINE_STRING(gta4_present_mode, "vsync", "GTA IV/Graphics/Display",
                       "Vertical sync: vsync is On; immediate is Off; auto/mailbox are legacy modes")
     .allowed({"auto", "vsync", "fifo", "mailbox", "immediate"});
 // Android: 30 FPS with VSync divides the 60 Hz panel evenly. [ps5 port] PS5: 60.
-REXCVAR_DEFINE_UINT32(gta4_frame_limit, REX_PLATFORM_ANDROID ? 30 : 60, "GTA IV/Graphics/Display",
+// [ps4 port] The Jaguar cores cannot sustain 60; cap at 30 even without a config.
+REXCVAR_DEFINE_UINT32(gta4_frame_limit, REX_PLATFORM_ANDROID || REX_PLATFORM_PS4 ? 30 : 60,
+                      "GTA IV/Graphics/Display",
                       "Maximum game and host presentation rate: 0 is unlocked; caps are 30, 40, 60, and "
                       "120 FPS")
     .allowed({"0", "30", "40", "60", "120"});
@@ -153,7 +155,10 @@ REXCVAR_DEFINE_DOUBLE(gta4_native_auto_hdr_shoulder_power, 2.5,
                       "Auto HDR highlight shoulder exponent")
     .range(1.0, 10.0);
 
-REXCVAR_DEFINE_UINT32(gta4_shadow_map_base_size, REX_PLATFORM_ANDROID ? 256 : 512,
+// [ps4 port] 512 builds a 4096x4096 point-shadow cache that exhausts PS4 GPU
+// memory; the console config also uses 256.
+REXCVAR_DEFINE_UINT32(gta4_shadow_map_base_size,
+                      REX_PLATFORM_ANDROID || REX_PLATFORM_PS4 ? 256 : 512,
                       "GTA IV/Graphics/Shadows",
                       "Base shadow-map size (512 creates a 4096x4096 point-shadow cache)")
     .range(256, 1024)
@@ -161,11 +166,13 @@ REXCVAR_DEFINE_UINT32(gta4_shadow_map_base_size, REX_PLATFORM_ANDROID ? 256 : 51
 REXCVAR_DEFINE_DOUBLE(gta4_shadow_distance_guard_factor, 1.0, "GTA IV/Graphics/Shadows",
                       "Multiplier on the shadow distance owned by the 30 FPS guard")
     .range(0.1, 1.0);
-REXCVAR_DEFINE_DOUBLE(gta4_shadow_distance_scale, REX_PLATFORM_PS5 ? 1.0 : 2.0, "GTA IV/Graphics/Shadows",
+REXCVAR_DEFINE_DOUBLE(gta4_shadow_distance_scale,
+                      REX_PLATFORM_PS4 ? 0.5 : (REX_PLATFORM_PS5 ? 1.0 : 2.0), "GTA IV/Graphics/Shadows",
                       "Multiplier applied to GTA IV's directional shadow range")
     .range(0.1, 4.0)
     .lifecycle(rex::cvar::Lifecycle::kRequiresRestart);
-REXCVAR_DEFINE_STRING(gta4_reflection_resolution, REX_PLATFORM_ANDROID ? "original" : "1080p",
+REXCVAR_DEFINE_STRING(gta4_reflection_resolution,
+                      REX_PLATFORM_ANDROID || REX_PLATFORM_PS4 ? "original" : "1080p",
                       "GTA IV/Graphics/Reflections",
                       "Reflection resolution preset: original, 1080p, or full")
     .allowed({"original", "1080p", "full"})
@@ -199,7 +206,8 @@ REXCVAR_DEFINE_STRING(gta4_reflection_capture_distance, "original",
                       "Exterior environment capture distance: near (20), original (40), extended (60), or "
                       "far (80)")
     .allowed({"near", "original", "extended", "far"});
-REXCVAR_DEFINE_STRING(gta4_native_anti_aliasing, REX_PLATFORM_ANDROID || REX_PLATFORM_PS5 ? "fxaa" : "smaa",
+REXCVAR_DEFINE_STRING(gta4_native_anti_aliasing,
+                      REX_PLATFORM_ANDROID || REX_PLATFORM_PS5 || REX_PLATFORM_PS4 ? "fxaa" : "smaa",
                       "GTA IV/Graphics/Anti-Aliasing",
                       "Anti-aliasing: off, fxaa, smaa, deferred MSAA, or even-factor SSAA")
     // `spatial` remains loadable as a deprecated compatibility alias. It is
@@ -249,7 +257,11 @@ REXCVAR_DEFINE_DOUBLE(gta4_dynamic_draw_distance_min, 0.7, "GTA IV/Graphics/LOD"
 REXCVAR_DEFINE_DOUBLE(gta4_draw_distance_dynamic_factor, 1.0, "GTA IV/Graphics/LOD",
                       "Current dynamic draw-distance factor (managed automatically)")
     .range(0.25, 1.0);
-REXCVAR_DEFINE_DOUBLE(gta4_draw_distance_scale, REX_PLATFORM_ANDROID || REX_PLATFORM_PS5 ? 1.0 : 3.0,
+// [ps4 port] The desktop default (3.0) multiplies the draw count the PS4
+// cannot hand off; the console config uses 0.5.
+REXCVAR_DEFINE_DOUBLE(gta4_draw_distance_scale,
+                      REX_PLATFORM_PS4 ? 0.5
+                                       : (REX_PLATFORM_ANDROID || REX_PLATFORM_PS5 ? 1.0 : 3.0),
                       "GTA IV/Graphics/LOD",
                       "Multiplier applied through GTA IV's built-in world-distance input")
     .range(0.25, 4.0);

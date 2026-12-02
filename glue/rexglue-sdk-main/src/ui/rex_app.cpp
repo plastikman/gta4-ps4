@@ -333,6 +333,12 @@ bool ReXApp::SetupEnvironment() {
 
   if (std::filesystem::exists(config_path_))
     REXLOG_INFO("Loaded config: {}", config_path_.filename().string());
+#if REX_PLATFORM_PS4
+  else
+    REXLOG_WARN("Config file not found: {}. Using built-in PS4-safe defaults; copy "
+                "ps4/configs/native.toml from the release to this path for the tested settings.",
+                config_path_.string());
+#endif
 
   REXLOG_INFO("{} starting", GetName());
   if (!game_data_root_.empty()) {

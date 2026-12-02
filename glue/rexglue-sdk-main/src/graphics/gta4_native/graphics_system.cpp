@@ -275,7 +275,9 @@ REXCVAR_DEFINE_UINT32(gta4_native_water_reflection_interval, 1, "GTA IV/Graphics
                       "Re-render the water reflection every N frames (1 = every frame); in between "
                       "the previous reflection is reused. 0 = off: only the clear remains")
     .range(0, 4);
-REXCVAR_DEFINE_UINT32(gta4_native_shadow_interval, 1, "GTA IV/Graphics/Shadows",
+// [ps4 port] Rest one frame in two by default: the PS4's render thread cannot
+// afford a full sun-shadow update every frame. native.toml overrides this.
+REXCVAR_DEFINE_UINT32(gta4_native_shadow_interval, REX_PLATFORM_PS4 ? 2 : 1, "GTA IV/Graphics/Shadows",
                       "Redraw the sun shadow map every N frames (1 = every frame); skipped "
                       "frames keep the previous map, so fast movers' shadows may lag. 0 = off: "
                       "the map is only cleared, so nothing casts a sun shadow")
@@ -343,7 +345,10 @@ REXCVAR_DEFINE_BOOL(gta4_native_ubo_shared_constants, true, "GTA IV/Graphics/Nat
                     "Read the shared constants (descriptor indices, LOD biases, booleans, alpha "
                     "threshold) through a uniform buffer instead of device-address loads "
                     "(applies when shaders load)");
-REXCVAR_DEFINE_BOOL(gta4_native_gpu_detile, true, "GTA IV/Graphics/Native Renderer",
+// [ps4 port] GPU detiling hangs the first 3D frame on the PS4's RADV driver;
+// keep the CPU path as the default there. A config file can still opt back in
+// (native.toml ships with gta4_native_gpu_detile = false).
+REXCVAR_DEFINE_BOOL(gta4_native_gpu_detile, !REX_PLATFORM_PS4, "GTA IV/Graphics/Native Renderer",
                     "Capture textures as raw guest bytes and untile/byte-swap them on the GPU "
                     "(compute) instead of on the capturing title thread");
 REXCVAR_DEFINE_BOOL(gta4_native_gpu_detile_validate, false, "GTA IV/Diagnostics",
@@ -737,8 +742,11 @@ REXCVAR_DEFINE_UINT32(
     rex::graphics::gta4_native::kNativeTextureBudgetPollFrames, "GTA IV/Graphics/Native Renderer",
     "Frames between native texture memory-budget pressure checks (0 checks every frame)")
     .range(0, 3600);
+// [ps4 port] The PS4 driver reports no heap pressure, so eviction never ran and
+// the port ran out of direct memory. Cap the texture heap unless a config says
+// otherwise (the measured config uses 384 MiB).
 REXCVAR_DEFINE_UINT32(
-    gta4_native_texture_memory_limit_mb, 0, "GTA IV/Graphics/Native Renderer",
+    gta4_native_texture_memory_limit_mb, REX_PLATFORM_PS4 ? 384 : 0, "GTA IV/Graphics/Native Renderer",
     "Optional native texture heap budget cap in MiB (0 uses the Vulkan driver budget)");
 
 namespace rex::graphics::gta4_native {

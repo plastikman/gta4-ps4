@@ -10,19 +10,25 @@
 
 #include "gta4_init.h"
 
-REXCVAR_DEFINE_DOUBLE(gta4_traffic_density_scale, REX_PLATFORM_PS5 ? 1.0 : 1.25, "GTA IV/Population",
+// [ps4 port] Population costs draws and audio mixing on the game's two limited
+// threads; the console config uses 0.5 for all four scales.
+REXCVAR_DEFINE_DOUBLE(gta4_traffic_density_scale,
+                      REX_PLATFORM_PS4 ? 0.5 : (REX_PLATFORM_PS5 ? 1.0 : 1.25), "GTA IV/Population",
                       "Scale GTA IV's requested ambient traffic density")
     .range(0.0, 4.0)
     .lifecycle(rex::cvar::Lifecycle::kRequiresRestart);
-REXCVAR_DEFINE_DOUBLE(gta4_parked_car_density_scale, REX_PLATFORM_PS5 ? 1.0 : 1.25, "GTA IV/Population",
+REXCVAR_DEFINE_DOUBLE(gta4_parked_car_density_scale,
+                      REX_PLATFORM_PS4 ? 0.5 : (REX_PLATFORM_PS5 ? 1.0 : 1.25), "GTA IV/Population",
                       "Scale GTA IV's requested parked-car density")
     .range(0.0, 4.0)
     .lifecycle(rex::cvar::Lifecycle::kRequiresRestart);
-REXCVAR_DEFINE_DOUBLE(gta4_ped_density_scale, REX_PLATFORM_PS5 ? 1.0 : 1.25, "GTA IV/Population",
+REXCVAR_DEFINE_DOUBLE(gta4_ped_density_scale,
+                      REX_PLATFORM_PS4 ? 0.5 : (REX_PLATFORM_PS5 ? 1.0 : 1.25), "GTA IV/Population",
                       "Scale GTA IV's requested ambient pedestrian density")
     .range(0.0, 4.0)
     .lifecycle(rex::cvar::Lifecycle::kRequiresRestart);
-REXCVAR_DEFINE_DOUBLE(gta4_scenario_ped_density_scale, REX_PLATFORM_PS5 ? 1.0 : 1.25, "GTA IV/Population",
+REXCVAR_DEFINE_DOUBLE(gta4_scenario_ped_density_scale,
+                      REX_PLATFORM_PS4 ? 0.5 : (REX_PLATFORM_PS5 ? 1.0 : 1.25), "GTA IV/Population",
                       "Scale GTA IV's requested scenario-pedestrian density")
     .range(0.0, 4.0)
     .lifecycle(rex::cvar::Lifecycle::kRequiresRestart);

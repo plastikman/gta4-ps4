@@ -37,7 +37,9 @@ REXCVAR_DEFINE_STRING(game_data_root, "", "Runtime", "Override game data path");
 REXCVAR_DEFINE_STRING(user_data_root, "", "Runtime", "Override user data path");
 REXCVAR_DEFINE_STRING(update_data_root, "", "Runtime", "Override update data path");
 REXCVAR_DEFINE_STRING(cache_root, "", "Runtime", "Override shader cache path");
-REXCVAR_DEFINE_BOOL(guest_cache_device, true, "Runtime",
+// [ps4 port] The writable cache device was not ready before the first guest
+// access on console; the tested native.toml switches it off there.
+REXCVAR_DEFINE_BOOL(guest_cache_device, !REX_PLATFORM_PS4, "Runtime",
                     "Back guest cache:/cache1: with a writable host directory");
 REXCVAR_DEFINE_STRING(metadata_root, "", "Runtime", "Override metadata path");
 REXCVAR_DEFINE_STRING(saved_game_root, "", "Runtime", "Override loose saved-game path")
