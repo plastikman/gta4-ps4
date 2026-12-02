@@ -10,6 +10,9 @@ shader compiler are external inputs; their pinned locations and fingerprints
 are checked by the script. Packaging additionally needs OpenSSL 1.1 for
 `PkgTool.Core`.
 
+A community-tested walkthrough for a standalone Ubuntu 26.04 host, without a
+pre-populated runner cache, is in [UBUNTU-26.04-LOCAL-BUILD.md](UBUNTU-26.04-LOCAL-BUILD.md).
+
 From a fresh checkout, run:
 
 ```sh
